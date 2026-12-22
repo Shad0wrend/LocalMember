@@ -1,0 +1,23 @@
+# Build output
+/build/
+/out/
+*.asi
+*.pdb
+*.lib
+*.exp
+*.obj
+
+# Local reverse-engineering workspace
+/ghidra_proj/
+/.ghidra_proj/
+/Tools/
+
+# Third-party SDK checkout
+/VISE-SDK/
+
+# Local game files and backups
+*.exe
+*.dll
+*.bak
+*.zip
+*.log

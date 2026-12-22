@@ -1,11 +1,25 @@
 # LocalMember
 
-LocalMember is a small VISE plugin that overrides two local status queries in
-the supported executable. It changes memory only while the process runs. It
-does not edit files on disk.
+LocalMember is a small client-side VISE plugin for a single supported game
+executable. It makes the game treat the local profile as an active premium
+member, so local member features stay available while the plugin is loaded.
+
+## What it does
+
+The game asks local functions whether the signed-in profile has a premium
+membership and whether a premium product is active. LocalMember hooks those two
+queries and returns an active result when the plugin is loaded. The game then
+shows the member state as active and enables local member features, such as the
+member boost toggle and other member-only menu options.
+
+It does not contact a server, change account data, or modify files on disk. It
+changes only the running process memory. All other queries and all other game
+logic still go to the original functions unchanged. When the plugin is removed
+or unloaded, the original results return.
 
 This repository contains original source code only. It includes no game files
-and no game code. Not affiliated with or endorsed by any game publisher.
+and no game code. Not affiliated with or endorsed by any game publisher. Use it
+only with a legally obtained copy of the game.
 
 ## Supported build
 
@@ -21,7 +35,7 @@ Any other build is refused, and no hook is installed.
 ## Behaviour
 
 - Installs two local status query hooks in the running process.
-- Returns an active result for the two supported queries.
+- Returns an active member result for the two supported queries.
 - Forwards all other arguments to the original functions unchanged.
 - Removes its hooks on plugin shutdown.
 

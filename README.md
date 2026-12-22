@@ -48,14 +48,22 @@ Any other build is refused, and no hook is installed.
 
 ## Build
 
-Point CMake at a local copy of the VISE SDK:
+Run `build.ps1` from the repository root. The script builds in Release mode and
+copies `LocalMember.asi` to the repository root.
 
 ```
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="C:/path/to/VISE-SDK"
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+The script looks for the SDK in `.\VISE-SDK` by default. To use another path,
+set the `VISE_SDK` environment variable or pass `-ViseSdk <path>`.
+
+You can also build with CMake directly:
+
+```
+cmake -S . -B build -A x64 -DCMAKE_PREFIX_PATH="C:/path/to/VISE-SDK"
 cmake --build build --config Release
 ```
-
-The module is written to `build/modules/Release/LocalMember.asi`.
 
 ## Install
 

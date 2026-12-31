@@ -14,6 +14,10 @@ queries and returns an active result when the plugin is loaded. The game then
 shows the member state as active and enables local member features, such as the
 member boost toggle and other member-only menu options.
 
+LocalMember also hooks the local product check and state refresh for the
+account linking reward. The reward check answers owned and the refresh answers
+active, so the reward shows as owned while the plugin is loaded.
+
 It does not contact a server, change account data, or modify files on disk. It
 changes only the running process memory. All other queries and all other game
 logic still go to the original functions unchanged. When the plugin is removed
@@ -26,8 +30,9 @@ only with a legally obtained copy of the game.
 
 ## Behaviour
 
-- Installs two local status query hooks in the running process.
-- Returns an active member result for the two supported queries.
+- Installs four local query hooks in the running process.
+- Returns an active member result for the two supported membership queries.
+- Reports the account linking reward as owned.
 - Forwards all other arguments to the original functions unchanged.
 - Removes its hooks on plugin shutdown.
 
